@@ -2,28 +2,28 @@
 [手册](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#return)
 # return 
  Syntax:	
-> * return code [text];
-> * return code URL;
+> * return code [text];  
+> * return code URL;  
 > * return URL;
 
-`return 301 https://$host$request_uri;`
-
+`return 301 https://$host$request_uri;`  
 # rewrite
  Syntax:	
-> * rewrite regex replacement [flag];
+> * rewrite regex replacement [flag];  
 
-flag
-
-* last
->    stops processing the current set of ngx_http_rewrite_module directives and starts a search for a new location matching the changed URI;
-* break
->    stops processing the current set of ngx_http_rewrite_module directives as with the break directive;
-* redirect
->    returns a temporary redirect with the 302 code; used if a replacement string does not start with “http://”, “https://”, or “$scheme”;
-* permanent
->    returns a permanent redirect with the 301 code.
+flag  
+> * last  
+    停止处理当前的 ngx_http_rewrite_module 指令集，并开始对匹配更改后的 URI 的新 location 进行搜索（再从 server 走一遍匹配流程）。此时对于当前 server 或 location 上下文，不再处理 ngx_http_rewrite_module 重写模块的指令。
+> * break  
+    停止处理当前的 ngx_http_rewrite_module 指令集。
+> * redirect  
+    返回包含 302 代码的临时重定向，在替换字符串不以“http://”，“https://”或“$scheme”开头时使用。
+> * permanent  
+    返回包含 301 代码的永久重定向。
 
 `rewrite ^(.*)$ https://$host permanent;`
 
 # 区别
 * return 指令简单高效，建议尽量使用 return，而不是 rewrite。
+* rewrite 指令只能返回代码 301 或 302。要返回其他代码，需要在 rewrite 指令后面包含 return 指令。
+* rewrite 指令不一定会暂停 NGINX 对请求的处理，因为它不一定会发送重定向到客户端。除非明确指出（使用 flag 或 URL 的语法）你希望 NGINX 停止处理或发送重定向，否则它将在整个配置中运行，查找在重写模块中定义的指令（break、if、return、rewrite 和 set），并按顺序处理。如果重写的 URL 与 Rewrite 模块中的后续指令匹配，NGINX 会对重写的 URL 执行指定的操作（通常会重新写入）。
