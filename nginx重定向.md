@@ -1,19 +1,26 @@
 
 [手册](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#return)
-# return 
- Syntax:	
+# return
+功能：
+> * 停止处理请求，直接返回响应码或重定向到其他URL
+> * 执行return指令后，location中后续指令将不会被执行
+ 
+语法
 > * return code [text];  
 > * return code URL;  
 > * return URL;
 
 `return 301 https://$host$request_uri;`  
 # rewrite
- Syntax:	
+功能：
+> * 根据匹配的正则表达式，重写URL。
+
+语法	
 > * rewrite regex replacement [flag];  
 
 flag  
 > * last  
-    停止处理当前的 ngx_http_rewrite_module 指令集，并开始对匹配更改后的 URI 的新 location 进行搜索（再从 server 走一遍匹配流程）。此时对于当前 server 或 location 上下文，不再处理 ngx_http_rewrite_module 重写模块的指令。
+    停止处理当前的 ngx_http_rewrite_module 指令集，并开始对匹配更改后的 URI 的新 location 进行搜索（再从 server 走一遍匹配流程）。此时对于当前 server 或 > location 上下文，不再处理 ngx_http_rewrite_module 重写模块的指令。
 > * break  
     停止处理当前的 ngx_http_rewrite_module 指令集。
 > * redirect  
