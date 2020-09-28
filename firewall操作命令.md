@@ -12,8 +12,10 @@
 
 # 端口操作
 ## 开放端口
-`sudo firewall-cmd --add-port=53/udp --permanent --zone=public`
-`sudo firewall-cmd --add-port=53/udp --add-port=80/tcp --add-port=443/tcp --add-port=500/udp --add-port=4500/udp --add-port=1701/udp  --add-port=22/tcp --permanent --zone=public`
+````
+sudo firewall-cmd --add-port=53/udp --permanent --zone=public
+sudo firewall-cmd --add-port=53/udp --add-port=80/tcp --add-port=443/tcp --add-port=500/udp --add-port=4500/udp --add-port=1701/udp  --add-port=22/tcp --permanent --zone=public
+````
 
 ## 关闭端口
 `sudo firewall-cmd --remove-port=53/udp --permanent --zone=public`
