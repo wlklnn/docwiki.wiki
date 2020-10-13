@@ -1,4 +1,4 @@
 # zip免安装版下载地址
 ````
-https://developers.redhat.com/products/openjdk/download
+<a href="https://developers.redhat.com/products/openjdk/download" target="_blank">https://developers.redhat.com/products/openjdk/download</a>
 ````
