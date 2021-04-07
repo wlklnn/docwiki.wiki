@@ -1,0 +1,16 @@
+# HTTP
+## HTTP1.0 3个方法
+* GET
+* POST
+* HEAD
+
+## HTTP1.1 9个基本方法
+* GET
+* PUT
+* PATCH
+* POST
+* OPTIONS
+* TRACE
+* DELETE
+* HEAD
+* CONNECT
