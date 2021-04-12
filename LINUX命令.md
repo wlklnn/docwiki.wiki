@@ -36,4 +36,12 @@ exp1 -and exp2
 -not expr
 exp1 -or exp2
 exp1, exp2
-``
+````
+## 查看系统版本
+* cat /proc/version 查看当前操作系统版本信息
+* uname -a 查看版本当前操作系统内核信息
+* cat /etc/issue 查看版本当前操作系统发行信息 
+* cat /etc/centos-release 查看版本当前操作系统发行信息 
+
+## 输出到黑洞
+2 > /dev/null
