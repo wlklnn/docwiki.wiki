@@ -45,3 +45,10 @@ exp1, exp2
 
 ## 输出到黑洞
 2 > /dev/null
+
+## 命令行上传现在文件
+````
+yum install lrzsz -y
+rz 上传文件  (Receive ZMODEM)
+sz 下载文件  (Send ZMODEM)
+````

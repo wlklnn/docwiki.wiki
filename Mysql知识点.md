@@ -40,3 +40,10 @@ show global variables like '%%';
 set profiling=0;
 set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时间
 ````
+
+## ibatis
+````
+# 两端带上''，防注入
+$ 两端不会带上''
+
+````
