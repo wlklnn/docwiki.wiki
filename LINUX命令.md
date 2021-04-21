@@ -52,3 +52,10 @@ yum install lrzsz -y
 rz 上传文件  (Receive ZMODEM)
 sz 下载文件  (Send ZMODEM)
 ````
+## 统计命令：awk
+````
+语法
+awk [选项参数] 'script' var=value file(s)
+或
+awk [选项参数] -f scriptfile var=value file(s)
+````

@@ -45,5 +45,11 @@ set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时
 ````
 # 两端带上''，防注入
 $ 两端不会带上''
+````
 
+## SQL
+###
++ 分组排序功能
+````
+ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 ````
