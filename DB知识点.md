@@ -53,3 +53,8 @@ $ 两端不会带上''
 ````
 ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 ````
+
+## navicate
+### 快捷键
+* Ctrl + /        ： 添加  注释 - 
+* Ctrl + Shift + / : 取消注释 
