@@ -12,5 +12,4 @@
 
 # 抓包记录
 719	2020-09-24 03:49:49.929978	172.16.0.21	8.8.8.8	DNS	94	Standard query 0xb6aa A ntp1.cloud.aliyuncs.com OPT
-
 721	2020-09-24 03:49:49.982134	8.8.8.8	172.16.0.21	DNS	173	Standard query response 0x3865 No such name A ntp1.cloud.aliyuncs.com SOA hidden-master.aliyun.com OPT

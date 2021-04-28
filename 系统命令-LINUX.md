@@ -59,3 +59,47 @@ awk [选项参数] 'script' var=value file(s)
 或
 awk [选项参数] -f scriptfile var=value file(s)
 ````
+
+## 压缩命令: tar
+````
+语法
+tar [选项] 文件
+tar -zcvf file 压缩
+tar -zxvf file 解压缩
+````
+### 参数说明
+序号	选项	说明
+* -c	创建存档文件，与-x相斥（create）
+* -t	列出档案文件的文件列表
+* -x	解包存档文件，与-c相斥
+* -A	合并存档文件
+* -d	比较存档文件与源文件
+* -r	追加文件到存档文件末尾
+* -u	更新存档文件
+* -f	指定存档文件，与其它选项同时使用时，必须在最后
+* -v	显示详细处理信息
+* -C	转到指定目录，常用于解开存档文件到指定目录
+* -j	调用bzip2程序
+* -z	调用gzip程序
+
+## ntpdate 时间同步
+### ntp可用服务器地址
+````
+ntp.sjtu.edu.cn 上海交通大学网络中心NTP服务器地址
+s1a.time.edu.cn 北京邮电大学
+s1b.time.edu.cn 清华大学
+s1c.time.edu.cn 北京大学
+s2m.time.edu.cn 北京大学
+s1d.time.edu.cn 东南大学
+s1e.time.edu.cn 清华大学
+s2a.time.edu.cn 清华大学
+s2b.time.edu.cn 清华大学
+s2c.time.edu.cn 北京邮电大学
+s2d.time.edu.cn 西南地区网络中心
+s2e.time.edu.cn 西北地区网络中心
+s2f.time.edu.cn 东北地区网络中心
+s2g.time.edu.cn 华东南地区网络中心
+s2h.time.edu.cn 四川大学网络管理中心
+s2j.time.edu.cn 大连理工大学网络中心
+s2k.time.edu.cn CERNET桂林主节点
+````
