@@ -44,6 +44,8 @@ set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时
 # 两端带上''，防注入
 $ 两端不会带上''
 ````
+### selectKey
+将insert的数据的主键返回，直接拿到新增数据的主键，以便后续使用。
 
 ## SQL
 ###
