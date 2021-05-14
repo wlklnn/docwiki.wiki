@@ -1,7 +1,8 @@
 # JAVA知识点
-## 注解@FunctionInterface
+## JDK8新特性
+### 注解@FunctionInterface
 * @FunctionInterface标记在接口上声明函数式接口，是指仅仅只包含一个抽象方法的接口。
-* JDK8新特性
+
 ````$xslt
 1、该注解只能标记在"有且仅有一个抽象方法"的接口上。
 2、JDK8接口中的静态方法和默认方法，都不算是抽象方法。
@@ -9,9 +10,8 @@
 4、该注解不是必须的，如果一个接口符合"函数式接口"定义，那么加不加该注解都没有影响。加上该注解能够更好地让编译器进行检查。如果编写的不是函数式接口，但是加上了@FunctionInterface，那么编译器会报错
 ````
 
-### Lambda 表达式
-
-lambda 表达式的语法格式如下：
+## Lambda 表达式
+### 语法
 ````
 (parameters) -> expression
 或
@@ -21,5 +21,25 @@ lambda 表达式的语法格式如下：
 * 可选的参数圆括号：一个参数无需定义圆括号，但多个参数需要定义圆括号。
 * 可选的大括号：如果主体包含了一个语句，就不需要使用大括号。
 * 可选的返回关键字：如果主体只有一个表达式返回值则编译器会自动返回值，大括号需要指定明表达式返回了一个数值。
-##### 变量作用域
+### 变量作用域
      lambda 表达式只能引用标记了 final 的外层局部变量，这就是说不能在 lambda 内部修改定义在域外的局部变量，否则会编译错误。
+
+## java.beans.Introspector 内省
+JavaBean 类属性、事件的一种缺省处理方法
+
+### 使用方式 
+````
+BeanInfo beanInfo=Introspector.getBeanInfo(UserInfo.class);
+PropertyDescriptor[] proDescrtptors=beanInfo.getPropertyDescriptors();
+````
+
+### commons-beanutils
+apache提供的javaBean工具类，其实现方式使用了Introspector, 依赖于commons-logging
+````
+<!-- https://mvnrepository.com/artifact/commons-beanutils/commons-beanutils -->
+<dependency>
+    <groupId>commons-beanutils</groupId>
+    <artifactId>commons-beanutils</artifactId>
+    <version>1.9.4</version>
+</dependency>
+````
