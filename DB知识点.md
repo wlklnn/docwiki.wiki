@@ -38,6 +38,17 @@ show global variables like '%%';
 set profiling=0;
 set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时间
 ````
+### MYSQL自增主键机制
+* 自增信息在表状态中
+* 自增步长信息
+    ````
+    SHOW VARIABLES LIKE 'auto_inc%';
+    SET @@auto_increment_increment = 10;
+  ````
+* 更新当前自增值（取当前ID与更新值中较大值）
+    ````
+  ALTER TABLE t_company_info auto_increment = 0;
+  ````
 
 ## ibatis
 ````
