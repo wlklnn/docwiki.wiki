@@ -49,14 +49,30 @@ set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时
     ````
   ALTER TABLE t_company_info auto_increment = 0;
   ````
+### 查看表状态
+SHOW TABLE STATUS LIKE  't_sp';
+  
+### 8.0与5.7版本差异
+1. explicit_defaults_for_timestamp
+    ````
+    5.7 默认为off,8.0默认为on
+    explicit_defaults_for_timestamp=off，数据行更新时，timestamp类型字段更新为当前时间；
+   ````
+### 编码 utf8/utf8mb4(utf8 most bytes 4)
+MySQL 5.5.3之后增加了utfmb4字符编码，utf8mb4是utf8的超集并完全兼容utf8，能够用四个字节存储更多的字符。
+1. utf8mb4_general_ci
 
 ## ibatis
+iBATIS一词来源于“internet”和“abatis”的组合，是一个由Clinton Begin在2001年发起的开放源代码项目。
+### #与$
 ````
-# 两端带上''，防注入
-$ 两端不会带上''
+# 是传入mysql进行预编译，两端带上''，防注入
+$ 在程序语言中已经完成编译，两端不会带上''
 ````
 ### selectKey
 将insert的数据的主键返回，直接拿到新增数据的主键，以便后续使用。
+### preparedStatement与Statement
+preparedStatement进行了预编译，比Statement更快
 
 ## SQL
 ###
