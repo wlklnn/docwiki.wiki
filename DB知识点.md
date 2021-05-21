@@ -32,6 +32,7 @@ com.mysql.cj.jdbc.Driver和mysql-connector-java 6 一起用。
 ### 查看系统参数
 ```` 
 show global variables like '%%';
+GROUP BY设置 show variables like '%sql_mode%'; ONLY_FULL_GROUP_BY
 ````
 ### SQL执行时间
 ````
@@ -57,7 +58,8 @@ SHOW TABLE STATUS LIKE  't_sp';
     ````
     5.7 默认为off,8.0默认为on
     explicit_defaults_for_timestamp=off，数据行更新时，timestamp类型字段更新为当前时间；
-   ````
+    8.0新增SET PERSIST max_connection = 500; mysql/data/mysqld-auto.cnf 
+    ````
 ### 编码 utf8/utf8mb4(utf8 most bytes 4)
 MySQL 5.5.3之后增加了utfmb4字符编码，utf8mb4是utf8的超集并完全兼容utf8，能够用四个字节存储更多的字符。
 1. utf8mb4_general_ci
@@ -88,8 +90,3 @@ ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 ### 命名结果选项卡
     在查询编辑器的每句 SELECT 语句前添加“-- NAME:tab_name”或“/*NAME:tab_name*/”
  
-## REDIS
-### 库概念
-<p>
-对于Redis来说，用命名空间的方式理解Redis提供的db0~db15数据库会更合适，且一个Redis实例不适合存储多个应用程序的数据。比如，我们可以这么做：使用db0数据库存储应用程序在生产环境的数据，用db1数据库存储测试环境的数据。但是，不适合用db0数据库存储应用程序A的数据，用db1存储应用程序B的数据。****不同的应用程序应使用不同的Redis实例。此外，我们不必担心使用过多的Redis实例造成数据库服务压力过大，因为Redis是非常轻量级的，一个空的Redis实例占用的内存只有1MB左右。
-</p>

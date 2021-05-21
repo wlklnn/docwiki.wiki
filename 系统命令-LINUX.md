@@ -182,3 +182,10 @@ groupadd groupname
 useradd username -g groupname
 passwd username
 ````
+
+## sed
+````
+语法
+sed [-hnV][-e<script>][-f<script文件>][文本文件]
+````
+1. 在最后一行插入 sed -i '$a content'  filePatten
