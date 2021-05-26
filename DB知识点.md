@@ -64,6 +64,9 @@ SHOW TABLE STATUS LIKE  't_sp';
 MySQL 5.5.3之后增加了utfmb4字符编码，utf8mb4是utf8的超集并完全兼容utf8，能够用四个字节存储更多的字符。
 1. utf8mb4_general_ci
 
+### 变量使用   
+@是用户变量，@@是系统变量，GLOBAL系统变量。
+
 ## ibatis
 iBATIS一词来源于“internet”和“abatis”的组合，是一个由Clinton Begin在2001年发起的开放源代码项目。
 ### #与$
