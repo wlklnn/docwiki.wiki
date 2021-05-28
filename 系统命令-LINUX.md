@@ -51,6 +51,9 @@ exp1, exp2
 yum install lrzsz -y
 rz 上传文件  (Receive ZMODEM)
 sz 下载文件  (Send ZMODEM)
+-b --binary     binary transfer以二进制方式，默认为文本方式
+-e --escape     Escape control characters (Z)对所有控制字符转义
+-r --resume     try to resume interrupted file transfer (Z) 中断重传
 ````
 ## 统计命令：awk
 ````
@@ -190,4 +193,5 @@ sed [-hnV][-e<script>][-f<script文件>][文本文件]
 -i 直接修改文件
 ````
 1. 在最后一行插入 sed -i '$a content'  filePatten
-2. sed -i 's/要被取代的字串/新的字串/g'
+2. sed -i 's/要被取代的字串/新的字串/g' 更新匹配文字
+3. sed -i '/^陪陪字符串$/d' filePatten 删除匹配行

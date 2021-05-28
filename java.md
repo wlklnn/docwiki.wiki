@@ -46,3 +46,15 @@ apache提供的javaBean工具类，其实现方式使用了Introspector, 依赖�
 ## 注解
 ### @PostConstruct
   该注解被用来修饰一个非静态的void（）方法。被@PostConstruct修饰的方法会在服务器加载Servlet的时候运行，并且只会被服务器执行一次。PostConstruct在构造函数之后执行，init（）方法之前执行。
+  
+### Conditions BEAN条件
+````
+@ConditionalOnBean	在存在某个bean的时候
+@ConditionalOnMissingBean	不存在某个bean的时候
+@ConditionalOnClass	当前classpath可以找到某个类型的类时
+@ConditionalOnMissingClass	当前classpath不可以找到某个类型的类时
+@ConditionalOnResource	当前classpath是否存在某个资源文件
+@ConditionalOnProperty	当前jvm是否包含某个系统属性为某个值
+@ConditionalOnWebApplication	当前spring context是否是web应用程序
+@OnExpressionCondition
+````
