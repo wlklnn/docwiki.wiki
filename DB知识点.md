@@ -51,7 +51,9 @@ set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时
   ALTER TABLE t_company_info auto_increment = 0;
   ````
 ### 查看表状态
-SHOW TABLE STATUS LIKE  't_sp';
+SHOW TABLE STATUS LIKE 'table_name';
+SHOW CREATE TABLE table_name;
+DESC table_name;
   
 ### 8.0与5.7版本差异
 1. explicit_defaults_for_timestamp

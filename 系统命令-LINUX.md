@@ -1,11 +1,11 @@
-## history保存条数
+### history保存条数
 ```
 sed -i 's/^HISTSIZE=1000/HISTSIZE=200/' /etc/profile  
 source /etc/profile
 ```
-## find
-### 语法
+### find
 ```
+语法
 find   path   -option   [   -print ]   [ -exec   -ok   command ]   {} \;
 参数说明 :
 find 根据下列规则判断 path 和 expression，在命令列上第一个 - ( ) , ! 之前的部份为 path，之后的是 expression。如果 path 是空字串则使用目前路径，如果 expression 是空字串则使用 -print 为预设 expression。
@@ -37,16 +37,16 @@ exp1 -and exp2
 exp1 -or exp2
 exp1, exp2
 ````
-## 查看系统版本
+### 查看系统版本
 * cat /proc/version 查看当前操作系统版本信息
 * uname -a 查看版本当前操作系统内核信息
 * cat /etc/issue 查看版本当前操作系统发行信息 
 * cat /etc/centos-release 查看版本当前操作系统发行信息 
 
-## 输出到黑洞
+### 输出到黑洞
 2 > /dev/null
 
-## 命令行上传现在文件
+### 命令行上传现在文件
 ````
 yum install lrzsz -y
 rz 上传文件  (Receive ZMODEM)
@@ -55,7 +55,7 @@ sz 下载文件  (Send ZMODEM)
 -e --escape     Escape control characters (Z)对所有控制字符转义
 -r --resume     try to resume interrupted file transfer (Z) 中断重传
 ````
-## 统计命令：awk
+### 统计命令：awk
 ````
 语法
 awk [选项参数] 'script' var=value file(s)
@@ -63,7 +63,7 @@ awk [选项参数] 'script' var=value file(s)
 awk [选项参数] -f scriptfile var=value file(s)
 ````
 
-## 压缩命令: tar
+### 压缩命令: tar
 ````
 语法
 tar [选项] 文件
@@ -85,9 +85,9 @@ tar -zxvf file 解压缩
 * -j	调用bzip2程序
 * -z	调用gzip程序
 
-## ntpdate 时间同步
-### ntp可用服务器地址
+### ntpdate 时间同步
 ````
+ntp可用服务器地址
 ntp.sjtu.edu.cn 上海交通大学网络中心NTP服务器地址
 s1a.time.edu.cn 北京邮电大学
 s1b.time.edu.cn 清华大学
@@ -107,13 +107,14 @@ s2j.time.edu.cn 大连理工大学网络中心
 s2k.time.edu.cn CERNET桂林主节点
 ````
 
-## grep [[菜鸟教程](https://www.runoob.com/linux/linux-comm-grep.html)]
-### 语法
+### grep [[菜鸟教程](https://www.runoob.com/linux/linux-comm-grep.html)]
 ````
+语法
 grep [-abcEFGhHilLnqrsvVwxy][-A<显示行数>][-B<显示列数>][-C<显示列数>][-d<进行动作>][-e<范本样式>][-f<范本文件>][--help][范本样式][文件或目录...]
 或 -E 'A|B|C'
 ````
-### 参数
+````
+     参数
     -a 或 --text : 不要忽略二进制的数据。
     -A<显示行数> 或 --after-context=<显示行数> : 除了显示符合范本样式的那一列之外，并显示该行之后的内容。
     -b 或 --byte-offset : 在显示符合样式的那一行之前，标示出该行第一个字符的编号。
@@ -141,10 +142,10 @@ grep [-abcEFGhHilLnqrsvVwxy][-A<显示行数>][-B<显示列数>][-C<显示列数
     -w 或 --word-regexp : 只显示全字符合的列。
     -x --line-regexp : 只显示全列符合的列。
     -y : 此参数的效果和指定"-i"参数相同。
-
-## less [[菜鸟教程](https://www.runoob.com/linux/linux-comm-less.html)]
-### 语法
 ````
+### less [[菜鸟教程](https://www.runoob.com/linux/linux-comm-less.html)]
+````
+语法
 less [参数] 文件 
 或 -E 'A|B|C'
 g 第一行
@@ -179,14 +180,14 @@ G 最后一行
     [pagedown]： 向下翻动一页
     [pageup]： 向上翻动一页
 
-## 新建用户
+### 新建用户
 ````
 groupadd groupname
 useradd username -g groupname
 passwd username
 ````
 
-## sed
+### sed
 ````
 语法
 sed [-hnV][-e<script>][-f<script文件>][文本文件]
@@ -195,3 +196,7 @@ sed [-hnV][-e<script>][-f<script文件>][文本文件]
 1. 在最后一行插入 sed -i '$a content'  filePatten
 2. sed -i 's/要被取代的字串/新的字串/g' 更新匹配文字
 3. sed -i '/^陪陪字符串$/d' filePatten 删除匹配行
+
+### su 
+1. su - root，产生一个登录shell去执行后面的指令。登录 shell 执行的是shell 登录的流程，会执行 /etc/profile，/etc/profile.d/下定义的*.sh都会执行。
+2. su root，产生一个非登录交互shell，非登录交互shell，只执行 用户家目录下 .profile等配置文件。

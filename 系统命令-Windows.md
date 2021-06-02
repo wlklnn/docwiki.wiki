@@ -11,3 +11,6 @@
 ### netstat -ano | findstr "XXX"
 查看监听端口
 
+### 查看本网域主机IP1 
+arp -a
+
