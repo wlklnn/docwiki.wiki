@@ -54,6 +54,10 @@ set profiling=1; -- 在information_schema中建立表PROFILING来记录执行时
 SHOW TABLE STATUS LIKE 'table_name';
 SHOW CREATE TABLE table_name;
 DESC table_name;
+
+### UNION / UNION ALL
+1. UNION ALL 将SELECT语句结果求并集
+2. UNION对UNION ALL的结果去重
   
 ### 8.0与5.7版本差异
 1. explicit_defaults_for_timestamp
