@@ -58,3 +58,6 @@ apache提供的javaBean工具类，其实现方式使用了Introspector, 依赖�
 @ConditionalOnWebApplication	当前spring context是否是web应用程序
 @OnExpressionCondition
 ````
+
+## transient
+将不需要序列化的属性前添加关键字transient，序列化对象的时候，这个属性就不会被序列化。
