@@ -38,10 +38,11 @@ exp1 -or exp2
 exp1, exp2
 ````
 ### 查看系统版本
-* cat /proc/version 查看当前操作系统版本信息
 * uname -a 查看版本当前操作系统内核信息
+* cat /proc/version 查看当前操作系统版本信息
 * cat /etc/issue 查看版本当前操作系统发行信息 
 * cat /etc/centos-release 查看版本当前操作系统发行信息 
+* cat /etc/system-release 查看版本当前操作系统发行信息 
 
 ### 输出到黑洞
 2 > /dev/null
@@ -194,9 +195,12 @@ sed [-hnV][-e<script>][-f<script文件>][文本文件]
 -i 直接修改文件
 ````
 1. 在最后一行插入 sed -i '$a content'  filePatten
-2. sed -i 's/要被取代的字串/新的字串/g' 更新匹配文字
-3. sed -i '/^陪陪字符串$/d' filePatten 删除匹配行
+2. sed -i 's/要被取代的字串/新的字串/g' filePatten
+3. sed -i '/^匹配字符串$/d' filePatten 删除匹配行
 
 ### su 
 1. su - root，产生一个登录shell去执行后面的指令。登录 shell 执行的是shell 登录的流程，会执行 /etc/profile，/etc/profile.d/下定义的*.sh都会执行。
 2. su root，产生一个非登录交互shell，非登录交互shell，只执行 用户家目录下 .profile等配置文件。
+
+### libxml-devel 
+Debian系的才是libxml2-dev，RHEL系的应该是libxml2-devel。
