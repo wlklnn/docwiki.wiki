@@ -204,3 +204,6 @@ sed [-hnV][-e<script>][-f<script文件>][文本文件]
 
 ### libxml-devel 
 Debian系的才是libxml2-dev，RHEL系的应该是libxml2-devel。
+
+### 下载yum安装包
+yum install -y nc --downloadonly 
