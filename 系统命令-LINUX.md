@@ -207,3 +207,7 @@ Debian系的才是libxml2-dev，RHEL系的应该是libxml2-devel。
 
 ### 下载yum安装包
 yum install -y nc --downloadonly 
+
+### 列出OpenSSL支持的加密算法
+openssl ciphers -v 
+openssl ciphers -v 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4:!3DES'

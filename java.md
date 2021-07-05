@@ -61,3 +61,12 @@ apache提供的javaBean工具类，其实现方式使用了Introspector, 依赖�
 
 ## transient
 将不需要序列化的属性前添加关键字transient，序列化对象的时候，这个属性就不会被序列化。
+
+
+### 对象类型
+PO (Persistent Object)
+BO (Business Object)
+VO (Value Object ? View Object)
+DTO (Data Transfer Object)
+DAO (Data Access Object)
+POJO (Plain Ordinary Java Object) 持久化后即PO

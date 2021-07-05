@@ -12,5 +12,10 @@ cluster-announce-ip 10.1.1.5
 cluster-announce-port 6379
 cluster-announce-bus-port 6380
 ````
-### [官方网站]("https://redis.io/") 
 
+### 集群命令
+````
+redis-cli -c -a [CLUSTER_AUTH] --cluster call [CLUSTER_IP:CLUSTER_POPRT] keys \*
+````
+
+### [官方网站]("https://redis.io/") 
