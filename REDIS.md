@@ -17,5 +17,7 @@ cluster-announce-bus-port 6380
 ````
 redis-cli -c -a [CLUSTER_AUTH] --cluster call [CLUSTER_IP:CLUSTER_POPRT] keys \*
 ````
+### expire命令
+redis仅提供
 
 ### [官方网站]("https://redis.io/") 

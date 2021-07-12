@@ -73,6 +73,32 @@ MySQL 5.5.3之后增加了utfmb4字符编码，utf8mb4是utf8的超集并完全�
 ### 变量使用   
 @是用户变量，@@是系统变量，GLOBAL系统变量。
 
+### 时区
+````
+GMT：Greenwich Mean Time
+    格林威治标准时间 ; 英国伦敦格林威治定为0°经线开始的地方，地球每15°经度 被分为一个时区，共分为24个时区，相邻时区相差一小时；
+UTC Coordinated Universal Time
+    协调世界时，又称世界统一时间，世界标准时间，国际协调时间，简称UTC。
+DST: Daylight Saving Time
+    夏季节约时间，即夏令时；是为了利用夏天充足的光照而将时间调早一个小时
+CST:
+    四个不同时区的缩写：    
+    Central Standard Time (USA) UT-6:00 美国标准时间
+    Central Standard Time (Australia) UT+9:30 澳大利亚标准时间
+    China Standard Time UT+8:00 中国标准时间
+    Cuba Standard Time UT-4:00 古巴标准时间
+
+show variables like '%time_zone%';
+默认时区是CST
+````
+#### zeroDateTimeBehavior
+````
+exception：默认值，即抛出SQL state [S1009]. Cannot convert value....的异常；
+convertToNull：将日期转换成NULL值；
+round：替换成最近的日期即0001-01-01；
+````
+### serverTimezone
+
 ## ibatis
 iBATIS一词来源于“internet”和“abatis”的组合，是一个由Clinton Begin在2001年发起的开放源代码项目。
 ### #与$
@@ -98,4 +124,3 @@ ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 * Ctrl + Shift + / : 取消注释 
 ### 命名结果选项卡
     在查询编辑器的每句 SELECT 语句前添加“-- NAME:tab_name”或“/*NAME:tab_name*/”
- 

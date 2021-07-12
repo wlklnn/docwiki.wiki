@@ -64,9 +64,37 @@ apache提供的javaBean工具类，其实现方式使用了Introspector, 依赖�
 
 
 ### 对象类型
-PO (Persistent Object)
-BO (Business Object)
-VO (Value Object ? View Object)
-DTO (Data Transfer Object)
-DAO (Data Access Object)
-POJO (Plain Ordinary Java Object) 持久化后即PO
++ DO (Data Object) /DAO (Data Access Object) 与数据库表结构一一对应，通过DAO层向上传输数据源对象。
++ DTO (Data Transfer Object) 数据传输对象，Service或Manager向外传输的对象。
++ BO (Business Object) 业务对象。 由Service层输出的封装业务逻辑的对象。
++ AO（ Application Object） 应用对象。 在Web层与Service层之间抽象的复用对象模型，极为贴近展示层，复用度不高。
++ VO (View Object ? View Object) 显示层对象，通常是Web向模板渲染引擎层传输的对象。
++ PO (Persistent Object) 
++ POJO (Plain Ordinary Java Object) POJO专指只有setter/getter/toString的简单类，包括DO/DTO/BO/VO等。持久化后即PO
+Query：数据查询对象，各层接收上层的查询请求。 注意超过2个参数的查询封装，禁止使用Map类来传输。
+领域模型命名规约：
+数据对象：xxxDO，xxx即为数据表名。
+数据传输对象：xxxDTO，xxx为业务领域相关的名称。
+展示对象：xxxVO，xxx一般为网页名称。
+POJO是DO/DTO/BO/VO的统称，禁止命名成xxxPOJO
+OOP（Object Oriented Programming）: 泛指类、对象的编程处理方式。
+
+## 时区
+### 
+ZoneOffset extends ZoneId
+````
+ZoneId 
+
+ZoneOffset
+
+OffsetDateTime
+
+Instant
+LocalDateTime
+LocalDate
+LocalTime
+OffsetTime
+
+TImeZone
+
+````
