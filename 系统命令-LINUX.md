@@ -203,6 +203,9 @@ sed [-hnV][-e<script>][-f<script文件>][文本文件]
 1. su - root，产生一个登录shell去执行后面的指令。登录 shell 执行的是shell 登录的流程，会执行 /etc/profile，/etc/profile.d/下定义的*.sh都会执行。
 2. su root，产生一个非登录交互shell，非登录交互shell，只执行 用户家目录下 .profile等配置文件。
 
+### runuser
+runuser -l nexus -c 'nexus restart'
+
 ### libxml-devel 
 Debian系的才是libxml2-dev，RHEL系的应该是libxml2-devel。
 
@@ -212,3 +215,29 @@ yum install -y nc --downloadonly
 ### 列出OpenSSL支持的加密算法
 openssl ciphers -v 
 openssl ciphers -v 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4:!3DES'
+
+### cp
+````
+cp -d 默认copy链接文件是复制链接指向的源文件，-d 复制链接文件本身
+cp -L 保存链接所指向的文件
+cp -r 是递归，可复制目录
+cp -R 仅仅是复制目录
+````
+
+### 系统进程数上限
+实际的系统进程数上限受到3个配置项的影响：
+1. threads-max (/proc/sys/kernel/threads-max)  
+    这个值表示物理内存决定的系统进程数上限，fork_init中有：  
+    max_threads = mempages / (THREAD_SIZE/PAGE_SIZE) / 8
+2. pid_max (/proc/sys/kernel/pid_max)  
+    这个值表示进程ID的上限。为了兼容旧版，默认为32768(即两个字节)。
+    echo 4194303 > /proc/sys/kernel/pid_max
+3. RLIMIT_NPROC (ulimit -u 或者 getrlimit)  
+    这个值表示单个用户允许的最大进程数上限。系统默认为threads-max的一半：
+    init_task.rlim[RLIMIT_NPROC].rlim_cur = max_threads/2;
+
+
+### ipcs
+<span>
+    多进程间通信常用的技术手段包括共享内存、消息队列、信号量等等，Linux系统下自带的ipcs命令是一个极好的工具，可以帮助我们查看当前系统下以上三项的使用情况，从而利于定位多进程通信中出现的通信问题
+</span>

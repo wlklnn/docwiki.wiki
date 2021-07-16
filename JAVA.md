@@ -98,3 +98,8 @@ OffsetTime
 TImeZone
 
 ````
+
+### 启动配置文件指定
+````
+--spring.profiles.active=xxx
+````
