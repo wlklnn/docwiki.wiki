@@ -59,6 +59,13 @@ auth_basic_user_file ./conf/password/htpasswd.users; // htpasswd生成的密码�
 ```
 
 ### Nginx轮询
+````
+nginx默认的健康监测机制为被动检测
+max_fails 2
+fail_timeout 10
+每10s内如果失效次数到达2次，则任务后端服务不可用，判定为不可用，会将其从后端列表中摘除，10s再次加入后端服务器列表
+nginx_upstream_check_module模块，就可以主动进行心跳检测了。
+````
 > 1. 轮询（默认）
 > 1. weight（几率查询，weight越大, 负载的权重就越大）
 > 1. ip_hash（按照访问ip的hash结果进行固定访问）
