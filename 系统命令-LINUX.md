@@ -249,7 +249,7 @@ sha256sum 文件名 > 文件名.sha256sum
 sha256sum -c 文件名.sha256sum
 文件名: OK
 
-# 直接使用哈希值
-echo "sha256哈希值 文件名" | sha256sum --check
+# 直接使用哈希值 中间为2个空格
+echo "sha256哈希值  文件名" | sha256sum --check
 文件名: OK
 ````
