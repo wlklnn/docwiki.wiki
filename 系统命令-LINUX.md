@@ -253,3 +253,30 @@ sha256sum -c 文件名.sha256sum
 echo "sha256哈希值  文件名" | sha256sum --check
 文件名: OK
 ````
+
+### jobs
+````
+# 查看任务，返回任务编号n和进程号
+jobs
+# 将编号为n的任务转后台运行
+bg %n 
+# 将编号为n的任务转前台运行
+fg %n
+# 挂起当前任务
+ctrl+z
+# 结束当前任务
+ctrl+c
+````
+
+### rsync
+````
+rsync -avz --port 27668 SLE-12-SP5-Server-DVD-x86_64-GM-DVD1.iso root@101.201.57.21:/root/
+```` 
+
+### hdparm
+````
+测算硬盘速度
+hdparm -t /dev/vda1
+/dev/vda1:
+ Timing buffered disk reads: 326 MB in  3.01 seconds = 108.27 MB/sec
+````
