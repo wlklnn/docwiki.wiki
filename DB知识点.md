@@ -118,7 +118,27 @@ preparedStatement进行了预编译，比Statement更快
 ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 ````
 
-## 
+### 线程数
+````
+show status like  'Threads%';
+Threads_connected ：这个数值指的是打开的连接数.
+Threads_running ：这个数值指的是激活的连接数，这个数值一般远低于connected数值.
+Threads_created ：表示创建过的线程数
+/run/systemd/generator.late/mysqld.service
+SET GLOBAL  max_connections = 2000;
+
+show global variables like '%connections%';
+max_connections 就是整个MySQL实例的最大连接数限制
+max_user_connections 是单个用户的最大连接数，这里未指明是哪个用户，是任意一个用户。
+0表示不限制用户资源
+
+show status like 'Thread%';
+show variables like 'Thread%';
+show status like '%connect%';
+show variables like '%connections%';
+SHOW PROCESSLIST;
+show variables like '%timeout%';
+```` 
 
 
 ## navicate
@@ -126,4 +146,6 @@ ROW_NUMBER() OVER(partition by 分组列 order by 排序列 [|ASC]DESC)
 * Ctrl + /        ： 添加  注释 - 
 * Ctrl + Shift + / : 取消注释 
 ### 命名结果选项卡
-    在查询编辑器的每句 SELECT 语句前添加“-- NAME:tab_name”或“/*NAME:tab_name*/”
+````
+在查询编辑器的每句 SELECT 语句前添加“-- NAME:tab_name”或“/*NAME:tab_name*/”
+````

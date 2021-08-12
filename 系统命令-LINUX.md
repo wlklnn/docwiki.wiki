@@ -280,3 +280,15 @@ hdparm -t /dev/vda1
 /dev/vda1:
  Timing buffered disk reads: 326 MB in  3.01 seconds = 108.27 MB/sec
 ````
+
+### systemd
+````
+systemctl status mysqld（查看系统线程限制）
+# Tasks: 353 (limit: 65535)
+# 编辑 /etc/systemd/system.conf,修改DefaultTasksMax默认为512
+systemctl daemon-reload
+
+systemctl show --property DefaultTasksMax
+systemctl status mysqld.service |grep -e Tasks
+ps -xH|grep tomcat |wc -l
+````
