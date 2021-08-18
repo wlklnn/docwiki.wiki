@@ -71,8 +71,17 @@ MySQL 5.5.3之后增加了utfmb4字符编码，utf8mb4是utf8的超集并完全�
 1. utf8mb4_general_ci
 
 ### 变量使用   
+````
 @是用户变量，@@是系统变量，GLOBAL系统变量。
+设置一个GLOBAL变量的值
+SET GLOBAL sort_buffer_size=value;
+SET @@global.sort_buffer_size=value;
 
+设置一个SESSION变量的
+SET SESSION sort_buffer_size=value;
+SET @@session.sort_buffer_size=value;
+SET sort_buffer_size=value;
+````
 ### 时区
 ````
 GMT：Greenwich Mean Time
