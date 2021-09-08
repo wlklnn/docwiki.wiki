@@ -271,7 +271,7 @@ ctrl+c
 ### rsync
 ````
 rsync -avz --port 27668 SLE-12-SP5-Server-DVD-x86_64-GM-DVD1.iso root@101.201.57.21:/root/
-```` 
+````
 
 ### hdparm
 ````
@@ -291,4 +291,28 @@ systemctl daemon-reload
 systemctl show --property DefaultTasksMax
 systemctl status mysqld.service |grep -e Tasks
 ps -xH|grep tomcat |wc -l
+````
+### sshd
+````
+# 打开sshd_config配置文件
+vi /etc/ssh/sshd_config 
+# 输入/UseDNS找到该配置项位置 
+# 修改UseDNS yes 为 no 
+UseDNS no
+# 保存退出后重启sshd
+systemctl restart sshd
+````
+
+### systemctl cat sshd
+````
+查看服务启动配置
+````
+
+### 获取当前文件目录
+````
+$(cd $(dirname $0); pwd)
+
+$0会获取当前执行的文件名称
+dirname会返回文件所在目录的名称
+pwd会返回完整路径
 ````

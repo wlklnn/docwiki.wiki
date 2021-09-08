@@ -158,3 +158,13 @@ show variables like '%timeout%';
 ````
 在查询编辑器的每句 SELECT 语句前添加“-- NAME:tab_name”或“/*NAME:tab_name*/”
 ````
+
+### 从库配置
+````
+ # 关闭IO线程
+stop slave IO_THREAD;
+ # 恢复从库IO线程
+start slave IO_THREAD;
+ # 将复制IO写入binlog
+log-slave-updates[={OFF|ON}]
+````
