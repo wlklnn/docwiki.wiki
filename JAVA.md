@@ -105,3 +105,9 @@ TImeZone
 mybatis:
   mapper-locations: file:mapper/*Mapper.xml
 ````
+
+### java no XXX in java.library.path
+````
+JAVA类库CLASSPATH路径下缺少相对应的XXX.so
+````
+ 
