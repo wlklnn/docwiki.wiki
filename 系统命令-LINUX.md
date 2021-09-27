@@ -62,6 +62,7 @@ sz 下载文件  (Send ZMODEM)
 awk [选项参数] 'script' var=value file(s)
 或
 awk [选项参数] -f scriptfile var=value file(s)
+grep 'OK' execute.log | awk '{sum+=$4}END{print sum}' |less
 ````
 
 ### 压缩命令: tar
