@@ -71,3 +71,21 @@ nginx_upstream_check_module模块，就可以主动进行心跳检测了。
 > 1. ip_hash（按照访问ip的hash结果进行固定访问）
 > 1. fair（根据页面大小、加载时间长短智能的进行负载均衡）
 > 1. url_hash（默认），按访问url的hash结果来分配请求
+
+
+### 增加密码认证
+````
+yum install httpd-tools
+htpasswd -c -b htpasswd.users test 123456
+
+server {
+        ···
+
+        location / {
+                ···
+                auth_basic "Restricted Access";
+                auth_basic_user_file /usr/local/nginx/conf/password/htpasswd.users;
+                ···
+        }
+}
+````
