@@ -32,6 +32,10 @@ cscript "C:\Program Files\Microsoft Office\Office16\OSPP.VBS" /dstatus
 # 删除密钥
 cscript "C:\Program Files\Microsoft Office\Office16\OSPP.VBS" /unpkey:Last 5 characters of installed product key
 ````
+### 密钥
+````
+slmgr.vbs -xpr 查看过期时间
+````
 
 ### 相关链接
 [windows命令地址](https://docs.microsoft.com/zh-cn/windows-server/administration/windows-commands/windows-commands)

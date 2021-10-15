@@ -20,4 +20,20 @@ redis-cli -c -a [CLUSTER_AUTH] --cluster call [CLUSTER_IP:CLUSTER_POPRT] keys \*
 ### expire命令
 redis仅提供
 
-### [官方网站]("https://redis.io/") 
+### AOF && RDB
+```
+config set appendfsync no 
+config set save ""
+
+Save 900 1
+Save 300 10    
+Save 60 10000  
+
+# 查看RDB是否关闭
+config get save
+# 查看AOF是否关闭
+config get appendfsync
+````
+
+### 官方网站
+[https://redis.io]("https://redis.io/") 
