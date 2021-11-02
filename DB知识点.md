@@ -147,8 +147,20 @@ show status like '%connect%';
 show variables like '%connections%';
 SHOW PROCESSLIST;
 show variables like '%timeout%';
-```` 
-
+````
+### 慢日志分析 
+````
+# 取出使用最多的10条慢查询
+mysqldumpslow -s c -t 10 /var/run/mysqld/mysqld-slow.log
+  -s ORDER     what to sort by (al, at, ar, c, l, r, t), 'at' is default
+                al: average lock time
+                ar: average rows sent
+                at: average query time
+                 c: count
+                 l: lock time
+                 r: rows sent
+                 t: query time 
+````
 
 ## navicate
 ### 快捷键

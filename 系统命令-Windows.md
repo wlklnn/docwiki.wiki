@@ -37,5 +37,14 @@ cscript "C:\Program Files\Microsoft Office\Office16\OSPP.VBS" /unpkey:Last 5 cha
 slmgr.vbs -xpr 查看过期时间
 ````
 
+### 认证配置
+````
+Win+R输入：msconfig 打开系统配置
+点击”服务”标签卡，勾选”隐藏所有的 Microsoft 服务”，然后点击全部禁用（若您启用了指纹识别功能，请不要关闭相关服务）
+点击”启动”标签卡, 点击”打开任务管理器”，然后禁用全部启动项并确定
+重启设备。
+````
+
+
 ### 相关链接
 [windows命令地址](https://docs.microsoft.com/zh-cn/windows-server/administration/windows-commands/windows-commands)

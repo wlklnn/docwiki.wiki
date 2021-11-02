@@ -47,5 +47,20 @@ Redis群集节点都需要打开两个TCP连接。
 命令端口和集群总线端口偏移是固定的，始终为10000。
 ```` 
 
+### 慢日志
+````
+SLOWLOG GET N
+# 慢日志时间 默认10ms 单位微妙
+CONFIG  SET  slowlog-log-slower-than  num
+# 最大日志数 默认128
+CONFIG  SET  slowlog-max-len  num 
+1: 慢查询唯一标识（每个慢查询实体的ID都是唯一的，而且不会被重新设置，只会在redis重启后才会被重置）；
+2: 处理完命令后的，Unix 时间戳；
+3: 执行命令所需要的时间，单位微秒；
+4: 命令的参数列表，是个数组类型；
+5: 发起请求的客户端IP和端口；
+6: 客户端的名称（通过client setname client1 设置的客户端的名称）。
+````
+
 ### 官方网站
 [https://redis.io]("https://redis.io/") 

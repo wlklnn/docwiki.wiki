@@ -113,7 +113,8 @@ s2k.time.edu.cn CERNET桂林主节点
 ````
 语法
 grep [-abcEFGhHilLnqrsvVwxy][-A<显示行数>][-B<显示列数>][-C<显示列数>][-d<进行动作>][-e<范本样式>][-f<范本文件>][--help][范本样式][文件或目录...]
-或 -E 'A|B|C'
+grep -E 'A|B|C' 或 
+grep -v 'A\|B\|C' 
 grep $'\t'  转义字符
 ````
 ````
