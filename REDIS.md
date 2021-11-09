@@ -35,6 +35,21 @@ config get save
 config get appendfsync
 ````
 
+### INFO
+````
+INFO command
+    > server : 一般Redis服务器信息
+    > clients : 已连接客户端信息
+    > memory : 内存信息
+    > persistence : RDB 和 AOF 的相关信息
+    > stats : 一般统计信息
+    > replication : 主/从复制信息
+    > cpu : CPU 计算量统计信息
+    > commandstats : Redis 命令统计信息
+    > cluster : Redis 集群信息
+    > keyspace : 数据库相关的统计信息
+````
+
 ### 6379端口16379
 ````
 Redis群集节点都需要打开两个TCP连接。
@@ -49,7 +64,12 @@ Redis群集节点都需要打开两个TCP连接。
 
 ### 慢日志
 ````
+# 获取最新几条慢日志
 SLOWLOG GET N
+# 重置慢日志
+SLOWLOG RESET
+# 获取慢日志长度
+SLOWLOG LEN 
 # 慢日志时间 默认10ms 单位微妙
 CONFIG  SET  slowlog-log-slower-than  num
 # 最大日志数 默认128
