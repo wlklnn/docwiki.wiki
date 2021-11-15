@@ -64,6 +64,8 @@ Redis群集节点都需要打开两个TCP连接。
 
 ### 慢日志
 ````
+# 停止慢日志 0：停止；1：启动。
+SET GLOBAL SLOW_QUERY_LOG=0;
 # 获取最新几条慢日志
 SLOWLOG GET N
 # 重置慢日志
@@ -80,6 +82,23 @@ CONFIG  SET  slowlog-max-len  num
 4: 命令的参数列表，是个数组类型；
 5: 发起请求的客户端IP和端口；
 6: 客户端的名称（通过client setname client1 设置的客户端的名称）。
+````
+
+### 最大内存设置
+````
+不设置maxmemory或者设置为0
+64位系统不限制内存、32位系统最多使用3GB内存
+
+没有带单位尾巴的为字节数，以B结尾的表示相应的大小。
+但需要注意KB和K、MB和M、GB和G是不同的，如1K表示1000字节，而1KB则为1024字节。
+maxmemory 1048576   1048576B
+maxmemory 1048576B  1048576B
+maxmemory 1000KB    1024000B 
+maxmemory 1000K     1000000B
+maxmemory 100MB     100048576B
+maxmemory 100M      100000000B
+maxmemory 1GB       1073741824‬B
+maxmemory 1G        1000000000B
 ````
 
 ### 官方网站

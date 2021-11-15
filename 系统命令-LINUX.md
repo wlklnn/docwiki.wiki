@@ -293,6 +293,7 @@ systemctl daemon-reload
 systemctl show --property DefaultTasksMax
 systemctl status mysqld.service |grep -e Tasks
 ps -xH|grep tomcat |wc -l
+ps u |awk 'BEGIN{sumMem=0;}{sumMem+=$6}END{sumMem=sumMem/1024;print sumMem}'
 ````
 ### sshd
 ````
@@ -335,5 +336,11 @@ ss -tln | head -1;ss -tna|grep 7890
 ```` 
 
 ### 升级
-yum -y update 升级所有包同时也升级软件和系统内核
-yum -y upgrade 只升级所有包，不升级软件和系统内核
++ yum -y update 升级所有包同时也升级软件和系统内核
++ yum -y upgrade 只升级所有包，不升级软件和系统内核
+
+### top
++ VIRT 进程使用的虚拟内存总量，单位kb。VIRT=SWAP+RES
++ SWAP 进程使用的虚拟内存中，被换出的大小，单位kb。 
++ RES 进程使用的、未被换出的物理内存大小，单位kb
++ SHR 共享内存大小，单位kb

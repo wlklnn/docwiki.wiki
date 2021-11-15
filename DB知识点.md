@@ -180,3 +180,14 @@ start slave IO_THREAD;
  # 将复制IO写入binlog
 log-slave-updates[={OFF|ON}]
 ````
+
+### 查看数据库引擎信息
+````
+SHOW ENGINE INNODB STATUS \G;
+````
+
+### 内存分配
+````
+当缓冲池大小大于1G时，将innodb_buffer_pool_instances设置大于1的值可以提高服务器的可扩展性。
+innodb_buffer_pool_size = innodb_buffer_pool_instances * Buffer pool size
+````
