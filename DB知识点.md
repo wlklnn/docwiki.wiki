@@ -146,8 +146,20 @@ show variables like 'Thread%';
 show status like '%connect%';
 show variables like '%connections%';
 SHOW PROCESSLIST;
+SELECT * FROM information_schema.PROCESSLIST WHERE db = 'qxt_user' ORDER BY TIME DESC ;
 show variables like '%timeout%';
 ````
+
+# 查看当前被锁表
+````
+SHOW OPEN TABLES WHERE in_use > 0;
+````
+
+# 查看当前执行事务
+````
+SELECT * FROM information_schema.innodb_trx ;
+````
+
 ### 慢日志分析 
 ````
 # 取出使用最多的10条慢查询
