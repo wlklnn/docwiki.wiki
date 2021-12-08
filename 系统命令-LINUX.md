@@ -344,3 +344,13 @@ ss -tln | head -1;ss -tna|grep 7890
 + SWAP 进程使用的虚拟内存中，被换出的大小，单位kb。 
 + RES 进程使用的、未被换出的物理内存大小，单位kb
 + SHR 共享内存大小，单位kb
+
+### 排序
+````
+ls -lrt 按时间升序排序
+````
+
+### curl
+````
+curl -H "Content-Type: application/json" -X POST -d '{"startDate":"2021-12-03","endDate":"2021-12-03"}' "http://127.0.0.1:10006/trans/task/remove"
+````
