@@ -101,5 +101,16 @@ maxmemory 1GB       1073741824‬B
 maxmemory 1G        1000000000B
 ````
 
+### 重置日志文件
+
+
+### INFO
+````
+info commandstats 查看命令执行了多少次，执行命令所耗费的毫秒数(每个命令的总时间和平均时间)查看命令执行了多少次，执行命令所耗费的毫秒数(每个命令的总时间和平均时间)
+    calls: 次数
+    usec: 总时间
+    usec_per_call:平均时间
+````
+
 ### 官方网站
 [https://redis.io]("https://redis.io/") 
