@@ -112,5 +112,10 @@ info commandstats 查看命令执行了多少次，执行命令所耗费的毫�
     usec_per_call:平均时间
 ````
 
+### 查看大键
+redis-cli -a 'authKey' --bigkeys
+memory usage phone_change_oper
+UNLINK key [key ...]
+
 ### 官方网站
 [https://redis.io]("https://redis.io/") 
