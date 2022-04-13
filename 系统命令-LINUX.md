@@ -354,3 +354,17 @@ ls -lrt 按时间升序排序
 ````
 curl -H "Content-Type: application/json" -X POST -d '{"startDate":"2021-12-03","endDate":"2021-12-03"}' "http://127.0.0.1:10006/trans/task/remove"
 ````
+
+### systemd
+````
+systemd有系统和用户区分：
+系统（/user/lib/systemd/system/）
+用户（/etc/lib/systemd/user/）
+````
+
+### 
+````
+curl ifconfig.co
+curl icanhazip.com
+curl cip.cc
+````

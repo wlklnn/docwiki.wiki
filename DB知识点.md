@@ -203,3 +203,6 @@ SHOW ENGINE INNODB STATUS \G;
 当缓冲池大小大于1G时，将innodb_buffer_pool_instances设置大于1的值可以提高服务器的可扩展性。
 innodb_buffer_pool_size = innodb_buffer_pool_instances * Buffer pool size
 ````
+
+### 查看是否存在从库
+select * from information_schema.processlist as p where p.command = 'Binlog Dump'; 
