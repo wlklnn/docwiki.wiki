@@ -44,7 +44,20 @@ Win+R输入：msconfig 打开系统配置
 点击”启动”标签卡, 点击”打开任务管理器”，然后禁用全部启动项并确定
 重启设备。
 ````
-
+### windows update
+````
+net Start wuauserv
+net start cryptSvc
+net Start bits
+net start msiserver
+  
+扫描 Windows 映像文件中损坏的部分
+  DISM /Online /Cleanup-Image /Scanhealth
+扫描 Windows 映像文件中损坏的部分, 并在扫描到错误之后会自动尝试进行修复
+  DISM /Online /Cleanup-Image /CheckHealth
+如果还是不行的问题，可能需要您尝试通过Windows 11的系统镜像文件来实现版本的升级了：
+  https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewiso
+````
 
 ### 相关链接
 [windows命令地址](https://docs.microsoft.com/zh-cn/windows-server/administration/windows-commands/windows-commands)
