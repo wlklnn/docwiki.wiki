@@ -59,5 +59,10 @@ net start msiserver
   https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewiso
 ````
 
+### 查看电池健康度
+````
+powercfg /batteryreport
+````
+
 ### 相关链接
 [windows命令地址](https://docs.microsoft.com/zh-cn/windows-server/administration/windows-commands/windows-commands)
