@@ -368,3 +368,6 @@ curl ifconfig.co
 curl icanhazip.com
 curl cip.cc
 ````
+
+### 释放缓存
+echo 3 > /proc/sys/vm/drop_caches
