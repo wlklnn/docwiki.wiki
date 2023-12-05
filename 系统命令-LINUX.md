@@ -59,7 +59,7 @@ sz 下载文件  (Send ZMODEM)
 ### 统计命令：awk
 ````
 语法
-awk [选项参数] 'script' var=value file(s)
+`awk` [选项参数] 'script' var=value file(s)
 或
 awk [选项参数] -f scriptfile var=value file(s)
 grep 'OK' execute.log | awk '{sum+=$4}END{print sum}' |less
@@ -340,10 +340,12 @@ ss -tln | head -1;ss -tna|grep 7890
 + yum -y upgrade 只升级所有包，不升级软件和系统内核
 
 ### top
+````
 + VIRT 进程使用的虚拟内存总量，单位kb。VIRT=SWAP+RES
 + SWAP 进程使用的虚拟内存中，被换出的大小，单位kb。 
 + RES 进程使用的、未被换出的物理内存大小，单位kb
 + SHR 共享内存大小，单位kb
+````
 
 ### 排序
 ````
@@ -362,12 +364,20 @@ systemd有系统和用户区分：
 用户（/etc/lib/systemd/user/）
 ````
 
-### 
+### 查看公网IP
 ````
 curl ifconfig.co
 curl icanhazip.com
 curl cip.cc
+curl ip.sb
 ````
 
 ### 释放缓存
+````
 echo 3 > /proc/sys/vm/drop_caches
+````
+
+### 合并文件内容
+````
+find ./ *.html |xargs cat >> code.txt
+````
