@@ -206,3 +206,6 @@ innodb_buffer_pool_size = innodb_buffer_pool_instances * Buffer pool size
 
 ### 查看是否存在从库
 select * from information_schema.processlist as p where p.command = 'Binlog Dump'; 
+
+### 关闭更新安全模式
+SET SQL_SAFE_UPDATES = 0;
